@@ -1,0 +1,40 @@
+name: Build Arduino Sketches
+
+on:
+  push:
+    branches:
+      - main
+      - "chore/**"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  compile:
+    name: Compilar sketches ESP32 y ESP8266
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar Arduino CLI
+        uses: arduino/setup-arduino-cli@v2
+        with:
+          version: "latest"
+
+      - name: Instalar cores y librerías
+        run: make setup
+
+      - name: Compilar sketches ESP32
+        run: make build-esp32
+
+      - name: Compilar sketches ESP8266
+        run: make build-esp8266
+
+      - name: Verificar que no queden secretos temporales sin rastrear
+        if: always()
+        run: |
+          rm -f esp32/Oximetro_MQTT/secrets.h esp8266/Servomotores_Moviles/secrets.h
+          git status --short
