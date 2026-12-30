@@ -62,7 +62,7 @@ El repositorio abarca desde pruebas base de periféricos (UART y GPIO) hasta adq
   - ESP32 (`esp32:esp32`): `https://espressif.github.io/arduino-esp32/package_esp32_index.json`
   - ESP8266 (`esp8266:esp8266`): `https://arduino.esp8266.com/stable/package_esp8266com_index.json`
 
-### Librerías detectadas en el código
+### Librerías usadas en el código
 
 **Externas (instalar desde el Gestor de Librerías o `arduino-cli`):**
 
