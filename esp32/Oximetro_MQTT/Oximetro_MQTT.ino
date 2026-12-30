@@ -23,16 +23,14 @@ void enPulsoDetectado() {
 }
 
 void reconectarMQTT() {
-  if (!client.connected()) {
-    while (!client.connected()) {
+  while (!client.connected()) {
     Serial.println("Intentando reconectar a MQTT...");
-      if (client.connect("ESP32Client", mqttUser, mqttPassword)) {
-        Serial.println("Reconectado!");
-      } else {
-        Serial.print("Falló la reconexión. Estado: ");
-        Serial.println(client.state());
-        delay(2000);
-      }
+    if (client.connect("ESP32Client", mqttUser, mqttPassword)) {
+      Serial.println("Reconectado!");
+    } else {
+      Serial.print("Falló la reconexión. Estado: ");
+      Serial.println(client.state());
+      delay(2000);
     }
   }
 }
@@ -53,13 +51,13 @@ void publicarDatosOximetro() {
     char mensaje[64];
     float hr = pox.getHeartRate();
     float spo2 = pox.getSpO2();
-    if(hr > 30 && hr < 200 && spo2 > 70 && spo2 < 100){
+    if(hr > 30 && hr < 200 && spo2 > 70 && spo2 <= 100){
       Serial.print("Frecuencia Cardiaca:");
-      Serial.print(pox.getHeartRate());
+      Serial.print(hr);
       Serial.print("bpm / SpO2:");
-      Serial.print(pox.getSpO2());
+      Serial.print(spo2);
       Serial.println("%");
-      snprintf(mensaje, sizeof(mensaje), "Frecuencia Cardiaca:%d bpm / SpO2:%d%%", (int)pox.getHeartRate(), (int)pox.getSpO2());
+      snprintf(mensaje, sizeof(mensaje), "Frecuencia Cardiaca:%d bpm / SpO2:%d%%", (int)hr, (int)spo2);
       if (client.publish("oximetro/datos", mensaje)) {
         Serial.println("Mensaje MQTT enviado con éxito");
       } else {

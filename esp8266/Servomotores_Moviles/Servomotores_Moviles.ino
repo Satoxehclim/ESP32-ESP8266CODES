@@ -34,7 +34,7 @@ void setup() {
 
   // Inicia UDP
   Udp.begin(localUdpPort);
-  Serial.print("Servidor UDP iniciado. Puerto: " + String(localUdpPort));
+  Serial.println("Servidor UDP iniciado. Puerto: " + String(localUdpPort));
 }
 
 void loop() {
@@ -47,14 +47,17 @@ void loop() {
       String data = packetBuffer;
       
       // Formato esperado: "SERVO,ANGULO" (ej: "1,90" o "2,180")
-      int servo = data.substring(0, data.indexOf(',')).toInt();
-      int angle = data.substring(data.indexOf(',') + 1).toInt();
+      int commaIndex = data.indexOf(',');
+      if (commaIndex != -1) {
+        int servo = data.substring(0, commaIndex).toInt();
+        int angle = constrain(data.substring(commaIndex + 1).toInt(), 0, 180);
 
-      // Mueve el servo correspondiente
-      if (servo == 1) {
-        servo_izquierdo.write(angle);
-      } else if (servo == 2) {
-        servo_derecho.write(angle);
+        // Mueve el servo correspondiente
+        if (servo == 1) {
+          servo_izquierdo.write(angle);
+        } else if (servo == 2) {
+          servo_derecho.write(angle);
+        }
       }
     }
   }
