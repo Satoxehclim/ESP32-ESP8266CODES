@@ -131,14 +131,12 @@ make build-esp8266
 
 ## Conexiones y pinout
 
-Solo se documentan los pines declarados explícitamente en el código fuente; los detalles físicos no especificados en los sketches se marcan como `[PENDIENTE]`.
-
 | Proyecto | Componente / Señal | Pin en código | Notas de hardware |
 | :--- | :--- | :--- | :--- |
 | `esp32/Hola_mundo` | Monitor Serie | USB / UART (`115200` bps) | Sin hardware externo adicional. |
-| `esp32/LEDs` | LED rojo | `GPIO 18` | Resistencia limitadora y GND: `[PENDIENTE]` |
-| `esp32/LEDs` | LED verde | `GPIO 21` | Resistencia limitadora y GND: `[PENDIENTE]` |
-| `esp32/LEDs` | LED RGB | `GPIO 22` | Tipo de módulo RGB / resistencia / alimentación: `[PENDIENTE]` |
-| `esp32/Oximetro` y `Oximetro_MQTT` | Sensor MAX30100 (I2C) | Bus I2C (`Wire.h`) — pines SDA/SCL explícitos: `[PENDIENTE]` | Alimentación (3.3 V / GND) y pull-ups I2C: `[PENDIENTE]` |
-| `esp8266/Servomotores_basico` y `Servomotores_Moviles` | Servo izquierdo (PWM) | `D8` (`GPIO 15`) | Pulsos `500–2500 µs`. Fuente externa 5 V y GND común: `[PENDIENTE]` |
-| `esp8266/Servomotores_basico` y `Servomotores_Moviles` | Servo derecho (PWM) | `D2` (`GPIO 4`) | Pulsos `500–2500 µs`. Fuente externa 5 V y GND común: `[PENDIENTE]` |
+| `esp32/LEDs` | LED rojo | `GPIO 18` | Resistencia limitadora de `220 Ω` (también funcional con `330 Ω`), cátodo a `GND`. |
+| `esp32/LEDs` | LED verde | `GPIO 21` | Resistencia limitadora de `220 Ω` (también funcional con `330 Ω`), cátodo a `GND`. |
+| `esp32/LEDs` | LED RGB | `GPIO 22` | LED RGB de 4 pines (cátodo común a `GND`, un canal conectado a `GPIO 22` con resistencia limitadora de `220 Ω` / `330 Ω`). |
+| `esp32/Oximetro` y `Oximetro_MQTT` | Sensor MAX30100 (I2C) | Bus I2C por defecto (`SDA = GPIO 21`, `SCL = GPIO 22`) | Alimentación a `3.3 V` y `GND` desde el ESP32; el módulo integra resistencias pull-up I2C. |
+| `esp8266/Servomotores_basico` y `Servomotores_Moviles` | Servo izquierdo (PWM) | `D8` (`GPIO 15`) | Servomotor `SG90` (pulsos `500–2500 µs`). Alimentación con fuente externa (batería de `9 V`) y `GND` común con el Wemos. |
+| `esp8266/Servomotores_basico` y `Servomotores_Moviles` | Servo derecho (PWM) | `D2` (`GPIO 4`) | Servomotor `SG90` (pulsos `500–2500 µs`). Alimentación con fuente externa (batería de `9 V`) y `GND` común con el Wemos. |
