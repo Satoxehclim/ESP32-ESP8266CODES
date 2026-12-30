@@ -2,15 +2,16 @@
 #include "MAX30100_PulseOximeter.h"
 #include <WiFi.h>
 #include <PubSubClient.h>
+#include "secrets.h"
 
 #define TIEMPO_ENTRE_REPORTE 1000
 
-const char* ssid = "MQTT_Tester"; //cambiar a la red que se usara
-const char* password = ""; //cambiar a la red que se usara
-const char* mqttServer = "192.168.0.101"; //cambiar a la ip del mqtt
-const int mqttPort = 1883; //puerto que esta configurado desde el broker mqtt
-const char* mqttUser = "sato"; //usuario dado de alta en el broker mqtt
-const char* mqttPassword = "2301"; // password del broker mqtt
+const char* ssid = WIFI_SSID;
+const char* password = WIFI_PASSWORD;
+const char* mqttServer = MQTT_SERVER;
+const int mqttPort = MQTT_PORT;
+const char* mqttUser = MQTT_USER;
+const char* mqttPassword = MQTT_PASSWORD;
 uint32_t ultimo_reporte = 0;
 
 WiFiClient espClient;

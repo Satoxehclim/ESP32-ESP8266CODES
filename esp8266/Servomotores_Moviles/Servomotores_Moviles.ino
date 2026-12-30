@@ -1,6 +1,7 @@
 #include <ESP8266WiFi.h>
 #include <WiFiUdp.h>
 #include <Servo.h>
+#include "secrets.h"
 
 // Configuración de servos
 Servo servo_izquierdo;
@@ -9,8 +10,8 @@ const int pin_servo_izq = D8;  // GPIO15
 const int pin_servo_der = D2;  // GPIO4
 
 // Configuración WiFi AP
-const char* ssid_ap = "Robot_Servos";
-const char* password_ap = "12345678";
+const char* ssid_ap = AP_SSID;
+const char* password_ap = AP_PASSWORD;
 
 // Configuración UDP
 WiFiUDP Udp;

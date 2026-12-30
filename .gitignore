@@ -1,0 +1,28 @@
+# Credenciales y configuraciones locales (versionar únicamente *.example.h)
+**/secrets.h
+**/config.h
+!**/secrets.example.h
+!**/config.example.h
+
+# Artefactos de compilación (Arduino IDE / Arduino CLI / PlatformIO / ESP)
+build/
+.pio/
+*.bin
+*.elf
+*.hex
+*.map
+*.o
+*.d
+*.a
+*.eep
+*.lst
+compile_commands.json
+
+# IDEs, editores y sistema operativo
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
